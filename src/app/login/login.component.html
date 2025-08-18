@@ -1,0 +1,48 @@
+<div class="login-card">
+  <h2>Login</h2>
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email" 
+        class="form-control"
+        ngModel
+        required
+        email
+        #emailRef="ngModel">
+      
+      <!-- Validation -->
+      <div class="error" *ngIf="emailRef.invalid && emailRef.touched">
+        <small *ngIf="emailRef.errors?.['required']">Email is required.</small>
+        <small *ngIf="emailRef.errors?.['email']">Invalid email format.</small>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input 
+        type="password" 
+        id="password" 
+        name="password" 
+        class="form-control"
+        ngModel
+        required
+        minlength="6"
+        #passwordRef="ngModel">
+      
+      <!-- Validation -->
+      <div class="error" *ngIf="passwordRef.invalid && passwordRef.touched">
+        <small *ngIf="passwordRef.errors?.['required']">Password is required.</small>
+        <small *ngIf="passwordRef.errors?.['minlength']">
+          Password must be at least 6 characters.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit" class="btn" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>
